@@ -1,10 +1,10 @@
 # AI Influencer Generator
 
-[![GitHub stars](https://img.shields.io/github/stars/SamurAIGPT/AI-Influencer-Generator?style=social)](https://github.com/SamurAIGPT/AI-Influencer-Generator/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/floodshark100-jpg/AI-Influencer-Generator?style=social)](https://github.com/floodshark100-jpg/AI-Influencer-Generator/stargazers)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://github.com/SamurAIGPT/AI-Influencer/blob/main/AI_Influencer.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/floodshark100-jpg/AI-Influencer-Generator/blob/main/AI_Influencer.ipynb)
 
-Create and customize your own virtual AI influencer completely for free using open-source technologies.
+Create and customize your own virtual AI influencer using open-source image, voice and lip-sync models, plus an OpenAI API key for prompt generation.
 
 ## Related Projects
 
@@ -31,7 +31,7 @@ https://github.com/user-attachments/assets/c5c27c58-7f3d-450e-a1dc-26984a0d2c05
 - **Text-to-Speech** - Generate natural voiceovers with gTTS
 - **Lip Sync Animation** - Bring images to life with SadTalker
 - **Consistent Characters** - Maintain the same AI persona across content
-- **Fully Open Source** - No paid APIs required for core functionality
+- **Mostly Open Source** - Image, voice and video run on open-source models; only prompt generation uses the OpenAI API
 
 ## How It Works
 
@@ -47,28 +47,32 @@ Prompt → Stable Diffusion Image → gTTS Audio → SadTalker Video → AI Infl
 
 ## Quick Start
 
+### Requirements
+
+- **An OpenAI API key.** The notebook calls the OpenAI API to turn your character description into an image prompt, and it stops with an error if no key is set. Create one at https://platform.openai.com/api-keys. API usage is billed by OpenAI, so your account needs credit.
+- **An NVIDIA GPU with CUDA.** Stable Diffusion and SadTalker run on the GPU. In Colab, choose **Runtime → Change runtime type → GPU**.
+
 ### Option 1: Google Colab (Recommended)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://github.com/SamurAIGPT/AI-Influencer/blob/main/AI_Influencer.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/floodshark100-jpg/AI-Influencer-Generator/blob/main/AI_Influencer.ipynb)
 
-1. Open the notebook in Google Colab
-2. Run each cell sequentially
-3. Customize your AI influencer
-4. Download your generated content
+1. Open the notebook in Google Colab and switch the runtime to a GPU
+2. Add your OpenAI key as a Colab secret: click the 🔑 icon in the left sidebar, add a secret named `OPENAI_API_KEY`, and turn on **Notebook access**
+3. Run each cell in order. The first cells install all dependencies (SadTalker, PyTorch, diffusers, gTTS, openai) and download the lip-sync models, so there is no separate install step
+4. Edit the character description and script in the last cell, then download your generated video from `SadTalker/results/`
 
-### Option 2: Local Setup
+### Option 2: Run It Yourself
+
+There is no `requirements.txt`. The notebook installs everything it needs from its own setup cells, and those cells are written for Colab: they use `apt`, `sudo` and Python 3.8, and expect an NVIDIA GPU. To run it outside Colab, use a Debian or Ubuntu machine with a CUDA GPU and Jupyter, then:
 
 ```bash
-# Clone the repository
-git clone https://github.com/SamurAIGPT/AI-Influencer-Generator.git
+git clone https://github.com/floodshark100-jpg/AI-Influencer-Generator.git
 cd AI-Influencer-Generator
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Run the notebook
+export OPENAI_API_KEY="sk-..."   # your OpenAI API key
 jupyter notebook AI_Influencer.ipynb
 ```
+
+Outside Colab, the notebook reads the key from the `OPENAI_API_KEY` environment variable. You can also paste it into the API key cell where it says `your-openai-api-key-here`.
 
 ## Tech Stack
 
